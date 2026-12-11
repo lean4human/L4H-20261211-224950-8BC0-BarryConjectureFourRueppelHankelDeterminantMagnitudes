@@ -24,6 +24,30 @@
           "value": "该猜想用索引的二进制展开中相邻位的变化次数刻画这一 Rueppel 型构造的各项整数 Hankel 行列式的绝对值，并确定哪些行列式为零。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the matrix has one entry equal to one and page five starts with determinant one. A positive index with a single binary digit has no adjacent pair, as occurs at index one.",
+        "correspondence": {
+          "conclusion": "At every index the natural magnitude of the integer determinant equals the recorded nonnegative count. A signed version permits a separate sign at each index.",
+          "correspondence": "The coefficient rule gives precisely the stated formal series. The matrix entries use the sum of row and column indices, and the finite filter counts consecutive unequal digits among the bits actually present.",
+          "definitions": "Page two defines the Rueppel series and the Hankel indexing convention. Expanding the substituted series yields the piecewise integer coefficients. Page five supplies the adjacent-bit count and the printed first determinant.",
+          "hypotheses": "The determinant entries lie in the integers, and the comparison makes sense for every natural index. Ordinary finite binary expansions with leading digit one specify the count at positive indices.",
+          "reviewer": "site-review-B7JdecSEd1jYYTkRJ-MAGkV8tQFDdhW-loy03_pWRmY",
+          "scope": "The goal is the entire pointwise magnitude equality of Conjecture Four in Barry’s July 2021 revision. The surrounding examples are finite evidence. The reciprocal-series conjecture on page seven has its own separately numbered question.",
+          "source_statement": "Paul Barry’s Conjecture Four on page five calls the Hankel transform of the stated direct Rueppel series a signed version of the digit-change sequence. The paragraph immediately after the conjecture gives the binary description."
+        },
+        "dependencies": "The Lean target imports Mathlib for natural and integer arithmetic, finite indices and determinants. The coefficients and digit count are defined inside the proposition.",
+        "domains": "Coefficient indices, bit positions and determinant indices are natural numbers. Matrix entries and determinants are integers. The magnitude and finite cardinality both take natural-number values.",
+        "evidence": {
+          "audit_sha256": "92928942382872d48bf50bd388823ce5031ad885b0eed5e97b12b4b0d040121a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97bccb30b150ea31162ca53a0ce0129ec826940094f2a1e313cb4c91578addad"
+        },
+        "nonvacuity": "Every natural index gives a nonempty finite square matrix and a defined comparison value. The conclusion is a universally quantified equality without a premise that can make it vacuous.",
+        "preparer": "site-publication-7fc04d1f073b39daaf6ddf973301569371896a6f",
+        "reviewer": "site-review-B7JdecSEd1jYYTkRJ-MAGkV8tQFDdhW-loy03_pWRmY",
+        "source_sha256": "420448ac6d125907956fa3b262c6d55905b7debb22702cf6441477ce377e4430",
+        "target_digest": "8bba138b6e796eaa0708b2930f9d5a16bd03d5ef9f4e213f8b63fd64c4519a65"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "7fc04d1f073b39daaf6ddf973301569371896a6f",
         "sha256": "420448ac6d125907956fa3b262c6d55905b7debb22702cf6441477ce377e4430"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8bba138b6e796eaa0708b2930f9d5a16bd03d5ef9f4e213f8b63fd64c4519a65"
     }
   }
