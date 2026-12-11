@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Parameter zero gives exponent zero in the Rueppel series and exponent two in its transformed contribution.",
+      "clause": "rueppel-series",
+      "conclusion": "The powers-of-two branch assigns one at the exponents contributed by the transformed Rueppel series and zero at the other indices in that branch.",
+      "definitions": "The original Rueppel series is the one on page two. After substituting the square and multiplying by the square, the exponents are the positive powers of two beginning at two.",
+      "dependencies": "The test uses a finite range of natural numbers and its image under the explicitly stated power function.",
+      "hypotheses": "Formal coefficients suffice over the integers, since every exponent can be checked by equality of natural numbers.",
+      "nonvacuity": "The powers that appear are witnessed by their exponents individually. Each exponent parameter is smaller than its resulting power, so the finite search includes the witness.",
+      "quantifiers": "The sum runs over every nonnegative exponent parameter, which generates all powers of two shifted down by one in the original series.",
+      "scope_and_credit": "Barry’s page-two definition identifies the series used by his page-five conjecture. This clause records its contribution to the coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither zero nor one is contributed by the transformed Rueppel summand, whose smallest exponent is two. The first two branches give the constant and linear terms.",
+      "clause": "integer-coefficients",
+      "conclusion": "Each branch of the Lean definition gives the corresponding integer coefficient of the generating function specified on page five.",
+      "definitions": "Extracting the coefficient of the stated series gives one at zero, minus one at one, one at powers of two from two onward, and zero elsewhere.",
+      "dependencies": "The rule uses the page-two Rueppel definition and page-five generating function, implemented through natural powers and a finite image.",
+      "hypotheses": "The coefficient type is the integers, which retains the negative coefficient at index one.",
+      "nonvacuity": "Each natural index falls into a value-producing branch. For example the power from parameter zero is detected at index two.",
+      "quantifiers": "The rule applies to every natural coefficient index, including those encountered in any of the finite Hankel matrices.",
+      "scope_and_credit": "Barry’s example and Conjecture Four use this direct Rueppel construction. The reciprocal construction of Conjecture Ten has a separate source statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lowest index the row and column each have only position zero, so the determinant is the constant coefficient.",
+      "clause": "hankel-determinant",
+      "conclusion": "The determinant nested in the target magnitude is the Hankel determinant specified in the manuscript and in Barry’s page-two convention.",
+      "definitions": "The integer Hankel matrix takes its entry from the coefficient whose index is the sum of the row and column positions.",
+      "dependencies": "Mathlib supplies the finite index type, the matrix constructor and the integer determinant operation.",
+      "hypotheses": "The index set has size one more than a natural number, so the determinant is defined for every square matrix in the family.",
+      "nonvacuity": "Each natural index yields a square matrix with at least one row and one column, including at the initial index.",
+      "quantifiers": "The outer index ranges over all natural numbers, and both inner indices range over all positions from zero up to and including that index.",
+      "scope_and_credit": "The row-and-column indexing follows Barry’s convention on page two, as used in the Hankel transform on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One binary digit gives an empty set of pairs. The leading digit participates through its neighbor immediately below it when there are at least two digits.",
+      "clause": "positive-digit-changes",
+      "conclusion": "The filter cardinality counts each qualifying adjacent pair once. A pair of binary digits differs exactly when its absolute difference is one.",
+      "definitions": "Remainders after division by consecutive powers of two give adjacent binary digits. The power bound keeps the upper position at or below the leading digit.",
+      "dependencies": "Only arithmetic and finite set cardinality are used. The cited sequence label identifies Barry’s comparison and no external sequence definition is needed by Lean.",
+      "hypotheses": "The positive-index branch takes the usual binary expansion with leading digit one. The lower position of each eligible pair is smaller than the index, so the finite range is sufficient.",
+      "nonvacuity": "The digit count is defined from integer division and reduction for every positive natural index, including those with no digit changes.",
+      "quantifiers": "For each positive index the comparison includes every adjacent pair of positions within its finite binary expansion.",
+      "scope_and_credit": "Barry’s paragraph immediately after Conjecture Four gives the digit-change description. The finite expansion supplies the endpoints for the pair comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separate branch records the origin value directly and leaves the one-digit positive-index count given by the finite filter.",
+      "clause": "zero-index",
+      "conclusion": "At zero the expected magnitude is one, matching the determinant of the one-entry matrix whose entry is the constant coefficient.",
+      "definitions": "The zero branch assigns one to the comparison value. Page five prints one as the first signed Hankel determinant.",
+      "dependencies": "The zero-index check uses the constant term of the generating function and the initial Hankel value printed in the original paper.",
+      "hypotheses": "The specification uses the printed initial value for zero and the adjacent-digit rule for positive indices.",
+      "nonvacuity": "There is an actual index zero and a size-one matrix there, so the origin convention is used in the target.",
+      "quantifiers": "This clause fixes the comparison value at natural index zero, which is included in the final universal quantifier.",
+      "scope_and_credit": "The origin value follows Barry’s printed Hankel prefix. The supplied evidence does not assign any independent offset or zero term to the external sequence entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal equality includes the printed initial value and every positive index, including those at which the conjecture predicts a zero determinant.",
+      "clause": "universal-magnitude",
+      "conclusion": "Pointwise equality of magnitudes expresses the signed-version assertion. A matching nonzero magnitude admits the determinant’s sign and a matching zero requires a zero determinant.",
+      "definitions": "Integer natural absolute value gives the magnitude of the signed determinant, which is compared with a natural-valued digit count at the same index.",
+      "dependencies": "The conclusion uses the internal coefficient and digit definitions, the Mathlib determinant and integer natural absolute value.",
+      "hypotheses": "The equality uses the defined coefficients and bit counts for all indices without additional hypotheses.",
+      "nonvacuity": "All indices give explicit finite matrices and comparison values, so the equality makes a definite assertion at every index.",
+      "quantifiers": "The magnitude equality is asserted for every natural index. The entire family is quantified in one proposition.",
+      "scope_and_credit": "Paul Barry proposed the full magnitude claim on page five. His signed prefix illustrates it, and the frozen goal leaves sign choices unspecified as in the original claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97bccb30b150ea31162ca53a0ce0129ec826940094f2a1e313cb4c91578addad",
+  "repository": "lean4human/L4H-20261211-224950-8BC0-BarryConjectureFourRueppelHankelDeterminantMagnitudes",
+  "reviewer_operation": "site-review-B7JdecSEd1jYYTkRJ-MAGkV8tQFDdhW-loy03_pWRmY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page two defines the Rueppel series and index convention. Page five gives Barry’s direct input, the initial determinant and the signed-version assertion, followed by the comparison rule for the adjacent digits of a finite binary expansion. The frozen proposition includes each ingredient, uses the printed origin value, and states the magnitude equality at every natural index. Barry specifies a pointwise signed version and gives no further sign law in Conjecture Four.",
+  "source_digest": "420448ac6d125907956fa3b262c6d55905b7debb22702cf6441477ce377e4430",
+  "target_id": "proposition"
+}
