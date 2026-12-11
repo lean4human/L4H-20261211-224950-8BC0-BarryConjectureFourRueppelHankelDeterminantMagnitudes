@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224950-8BC0-BarryConjectureFourRueppelHankelDeterminantMagnitudes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_j=[x^j](1-x+x^2r(x^2))$. For each nonnegative integer $n$, let $H_n=\\det(a_{i+j})_{0\\le i,j\\le n}$, the determinant of the integer Hankel matrix of size $n+1$. Barry conjectured that\n$$\n|H_n|=D(n)\\qquad\\text{for every }n\\ge 0.\n$$",
+          "title": "Barry’s Conjecture Four on Rueppel Hankel Determinant Magnitudes",
+          "value": "The conjecture identifies the magnitude of each integer Hankel determinant for this Rueppel construction in terms of changes between adjacent digits in the binary expansion of its index. It also characterizes the zero determinants."
+        },
+        "zh": {
+          "statement": "令 $a_j=[x^j](1-x+x^2r(x^2))$。对每个非负整数 $n$，令 $H_n=\\det(a_{i+j})_{0\\le i,j\\le n}$，即阶数为 $n+1$ 的整数 Hankel 矩阵的行列式。巴里的猜想是\n$$\n|H_n|=D(n)\\qquad\\text{对所有 } n\\ge 0 .\n$$",
+          "title": "巴里猜想四中的 Rueppel 型 Hankel 行列式绝对值",
+          "value": "该猜想用索引的二进制展开中相邻位的变化次数刻画这一 Rueppel 型构造的各项整数 Hankel 行列式的绝对值，并确定哪些行列式为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "Conjectures and results on some generalized Rueppel sequences, Section Three, Conjecture Four, page five, including the preceding determinant values and the following digit-count paragraph. Section One, pages one and two, defines the Rueppel sequence and the Hankel transform.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry formulated the conjecture and gave the binary digit comparison in his 2021 preprint.",
+        "revision": "7fc04d1f073b39daaf6ddf973301569371896a6f",
+        "sha256": "420448ac6d125907956fa3b262c6d55905b7debb22702cf6441477ce377e4430"
+      },
+      "state": "preparing",
+      "target_digest": "8bba138b6e796eaa0708b2930f9d5a16bd03d5ef9f4e213f8b63fd64c4519a65"
+    }
+  }
 }
