@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Set $r(x)=\\sum_{k\\ge 0}x^{2^k-1}$, the Rueppel generating series.",
+      "id": "rueppel-series",
+      "lean_fragment": "    else if index ∈ (Finset.range index).image (fun k => (2 : ℕ) ^ (k + 1)) then 1\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_j=[x^j](1-x+x^2r(x^2))$.",
+      "id": "integer-coefficients",
+      "lean_fragment": "  let coefficient : ℕ → ℤ := fun index =>\n    if index = 0 then 1\n    else if index = 1 then -1\n    else if index ∈ (Finset.range index).image (fun k => (2 : ℕ) ^ (k + 1)) then 1\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, let $H_n=\\det(a_{i+j})_{0\\le i,j\\le n}$, the determinant of the integer Hankel matrix of size $n+1$.",
+      "id": "hankel-determinant",
+      "lean_fragment": "  ∀ n : ℕ,\n    Int.natAbs ((Matrix.of fun i j : Fin (n + 1) => coefficient (i.val + j.val)).det) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, write $n=\\sum_{i=0}^{m}d_i2^i$ in binary, with $d_i\\in\\{0,1\\}$ and $d_m=1$. Define $D(n)=\\#\\{i\\mid 1\\le i\\le m,\\ d_i\\ne d_{i-1}\\}$, the adjacent digit change count that Barry associates with $\\mathrm{A037834}$.",
+      "id": "positive-digit-changes",
+      "lean_fragment": "  let digitChanges : ℕ → ℕ := fun n =>\n    if n = 0 then 1\n    else ((Finset.range n).filter fun j =>\n      (2 : ℕ) ^ (j + 1) ≤ n ∧ (n / 2 ^ j) % 2 ≠ (n / 2 ^ (j + 1)) % 2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $D(0)=1$, the initial value of the Hankel transform printed on the page of the conjecture.",
+      "id": "zero-index",
+      "lean_fragment": "  let digitChanges : ℕ → ℕ := fun n =>\n    if n = 0 then 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Barry conjectured that\n$$\n|H_n|=D(n)\\qquad\\text{for every }n\\ge 0.\n$$",
+      "id": "universal-magnitude",
+      "lean_fragment": "  ∀ n : ℕ,\n    Int.natAbs ((Matrix.of fun i j : Fin (n + 1) => coefficient (i.val + j.val)).det) =\n      digitChanges n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7fc04d1f073b39daaf6ddf973301569371896a6f",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition records the magnitude of every determinant by counting changes between adjacent binary digits. Its zero index uses the initial Hankel value printed by Barry.",
+      "credit": "Paul Barry proposed Conjecture Four and related the magnitudes to binary digit changes in the July 2021 revision of his paper on generalized Rueppel sequences.",
+      "motivation": "Barry studies Hankel transforms of sequences derived from the Rueppel series. This conjecture asks how their integer determinants vary with the adjacent digits of an index written in binary.",
+      "statement": "Let $a_j=[x^j](1-x+x^2r(x^2))$. For each nonnegative integer $n$, let $H_n=\\det(a_{i+j})_{0\\le i,j\\le n}$, the determinant of the integer Hankel matrix of size $n+1$. Barry conjectured that\n$$\n|H_n|=D(n)\\qquad\\text{for every }n\\ge 0.\n$$",
+      "title": "Barry’s Conjecture Four on Rueppel Hankel Determinant Magnitudes"
+    },
+    "zh": {
+      "contribution": "登记命题用相邻二进制位的变化次数刻画每项整数行列式的绝对值，并采用巴里列出的首项作为零索引的值。",
+      "credit": "保罗·巴里在二〇二一年七月修订的广义 Rueppel 数列论文中提出猜想四，并给出用二进制相邻位变化描述其绝对值的表述。",
+      "motivation": "巴里研究由 Rueppel 级数构造的序列及其 Hankel 变换，并询问索引的二进制相邻位变化如何决定整数行列式的大小。",
+      "statement": "令 $a_j=[x^j](1-x+x^2r(x^2))$。对每个非负整数 $n$，令 $H_n=\\det(a_{i+j})_{0\\le i,j\\le n}$，即阶数为 $n+1$ 的整数 Hankel 矩阵的行列式。巴里的猜想是\n$$\n|H_n|=D(n)\\qquad\\text{对所有 } n\\ge 0 .\n$$",
+      "title": "巴里猜想四中的 Rueppel 型 Hankel 行列式绝对值"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224950-8BC0-BarryConjectureFourRueppelHankelDeterminantMagnitudes",
+  "review_scope": {
+    "boundary_cases": "At index zero the matrix has one entry equal to one and page five starts with determinant one. A positive index with a single binary digit has no adjacent pair, as occurs at index one.",
+    "correspondence": {
+      "conclusion": "At every index the natural magnitude of the integer determinant equals the recorded nonnegative count. A signed version permits a separate sign at each index.",
+      "correspondence": "The coefficient rule gives precisely the stated formal series. The matrix entries use the sum of row and column indices, and the finite filter counts consecutive unequal digits among the bits actually present.",
+      "definitions": "Page two defines the Rueppel series and the Hankel indexing convention. Expanding the substituted series yields the piecewise integer coefficients. Page five supplies the adjacent-bit count and the printed first determinant.",
+      "hypotheses": "The determinant entries lie in the integers, and the comparison makes sense for every natural index. Ordinary finite binary expansions with leading digit one specify the count at positive indices.",
+      "reviewer": "site-review-B7JdecSEd1jYYTkRJ-MAGkV8tQFDdhW-loy03_pWRmY",
+      "scope": "The goal is the entire pointwise magnitude equality of Conjecture Four in Barry’s July 2021 revision. The surrounding examples are finite evidence. The reciprocal-series conjecture on page seven has its own separately numbered question.",
+      "source_statement": "Paul Barry’s Conjecture Four on page five calls the Hankel transform of the stated direct Rueppel series a signed version of the digit-change sequence. The paragraph immediately after the conjecture gives the binary description."
+    },
+    "dependencies": "The Lean target imports Mathlib for natural and integer arithmetic, finite indices and determinants. The coefficients and digit count are defined inside the proposition.",
+    "domains": "Coefficient indices, bit positions and determinant indices are natural numbers. Matrix entries and determinants are integers. The magnitude and finite cardinality both take natural-number values.",
+    "nonvacuity": "Every natural index gives a nonempty finite square matrix and a defined comparison value. The conclusion is a universally quantified equality without a premise that can make it vacuous.",
+    "preparer": "site-publication-7fc04d1f073b39daaf6ddf973301569371896a6f",
+    "reviewer": "site-review-B7JdecSEd1jYYTkRJ-MAGkV8tQFDdhW-loy03_pWRmY",
+    "source_sha256": "420448ac6d125907956fa3b262c6d55905b7debb22702cf6441477ce377e4430",
+    "target_digest": "8bba138b6e796eaa0708b2930f9d5a16bd03d5ef9f4e213f8b63fd64c4519a65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "Conjectures and results on some generalized Rueppel sequences, Section Three, Conjecture Four, page five, including the preceding determinant values and the following digit-count paragraph. Section One, pages one and two, defines the Rueppel sequence and the Hankel transform.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry formulated the conjecture and gave the binary digit comparison in his 2021 preprint.",
+    "revision": "7fc04d1f073b39daaf6ddf973301569371896a6f",
+    "sha256": "420448ac6d125907956fa3b262c6d55905b7debb22702cf6441477ce377e4430"
+  },
+  "source_digest": "420448ac6d125907956fa3b262c6d55905b7debb22702cf6441477ce377e4430",
+  "sources": {
+    "README.md": {
+      "sha256": "420448ac6d125907956fa3b262c6d55905b7debb22702cf6441477ce377e4430"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let coefficient : ℕ → ℤ := fun index =>\n    if index = 0 then 1\n    else if index = 1 then -1\n    else if index ∈ (Finset.range index).image (fun k => (2 : ℕ) ^ (k + 1)) then 1\n    else 0\n  let digitChanges : ℕ → ℕ := fun n =>\n    if n = 0 then 1\n    else ((Finset.range n).filter fun j =>\n      (2 : ℕ) ^ (j + 1) ≤ n ∧ (n / 2 ^ j) % 2 ≠ (n / 2 ^ (j + 1)) % 2).card\n  ∀ n : ℕ,\n    Int.natAbs ((Matrix.of fun i j : Fin (n + 1) => coefficient (i.val + j.val)).det) =\n      digitChanges n\n",
+    "state": "preparing",
+    "target_digest": "8bba138b6e796eaa0708b2930f9d5a16bd03d5ef9f4e213f8b63fd64c4519a65"
+  },
+  "target_id": "proposition"
+}
